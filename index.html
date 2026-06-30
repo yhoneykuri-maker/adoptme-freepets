@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pets de Graça no Adopt Me</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --roxo: #7657ff;
+      --rosa: #ff79c8;
+      --azul: #59d6ff;
+      --amarelo: #ffe66d;
+      --texto: #263052;
+      --branco: rgba(255,255,255,.92);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 10% 10%, #ffe1f5 0 14%, transparent 30%),
+        radial-gradient(circle at 90% 0%, #d6f7ff 0 16%, transparent 32%),
+        linear-gradient(135deg, #f8ecff, #e9fbff 45%, #fff8d8);
+    }
+    .cloud {
+      position: fixed;
+      font-size: 60px;
+      opacity: .55;
+      z-index: 0;
+      animation: floatCloud 22s linear infinite;
+      pointer-events: none;
+    }
+    .c1 { top: 10%; left: -120px; animation-duration: 30s; }
+    .c2 { top: 32%; left: -160px; animation-duration: 38s; animation-delay: -10s; }
+    .c3 { top: 70%; left: -140px; animation-duration: 34s; animation-delay: -18s; }
+    @keyframes floatCloud {
+      from { transform: translateX(-120px); }
+      to { transform: translateX(calc(100vw + 220px)); }
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .navbtn {
+      border: none;
+      border-radius: 22px;
+      padding: 15px 12px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #5143cf;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 10px 24px rgba(91,124,250,.16);
+      backdrop-filter: blur(10px);
+      transition: .2s;
+    }
+    .navbtn:hover { transform: translateY(-2px) scale(1.01); }
+    .navbtn.main {
+      color: white;
+      background: linear-gradient(135deg, var(--azul), var(--roxo), var(--rosa));
+    }
+    .panel {
+      background: var(--branco);
+      border: 3px solid rgba(255,255,255,.95);
+      border-radius: 34px;
+      padding: 26px;
+      box-shadow: 0 22px 55px rgba(75,90,160,.20);
+      overflow: hidden;
+    }
+    .hero {
+      text-align: center;
+      padding: 12px 6px 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff7a8, #ffd6f0);
+      color: #885800;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(255,206,90,.28);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(34px, 7vw, 64px);
+      color: var(--roxo);
+      text-shadow: 3px 4px 0 #ffe1f5;
+      line-height: 1.05;
+    }
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 17px;
+      color: #56617f;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .alerta {
+      margin: 18px 0;
+      padding: 15px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff8cf, #fff0f8);
+      border: 2px dashed #ffc75f;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 900;
+      margin: 15px 0 8px;
+      color: #354366;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 2px solid #d9ddff;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 15px;
+      background: #fbfdff;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--roxo);
+      box-shadow: 0 0 0 4px rgba(118,87,255,.14);
+    }
+    .petbox {
+      background: linear-gradient(135deg, #fbf7ff, #eefbff);
+      border: 2px solid #e1e6ff;
+      border-radius: 28px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 10px 22px rgba(70,90,160,.09);
+      animation: pop .25s ease;
+    }
+    @keyframes pop {
+      from { transform: scale(.97); opacity: .6; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .pet-title {
+      margin: 0 0 10px;
+      color: var(--roxo);
+      font-size: 22px;
+    }
+    .preview {
+      margin-top: 12px;
+      min-height: 46px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.75);
+      color: #5a6380;
+      font-weight: 800;
+      text-align: center;
+    }
+    .send {
+      width: 100%;
+      border: none;
+      border-radius: 24px;
+      padding: 18px;
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ff7ccf, #7b7cff, #59d6ff);
+      color: white;
+      font-size: 20px;
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(123,124,255,.32);
+      transition: .2s;
+    }
+    .send:hover { transform: translateY(-2px); }
+    .send:disabled { opacity: .7; cursor: wait; }
+    .hidden { display: none; }
+    .request {
+      background: white;
+      border: 2px solid #e4e8ff;
+      border-radius: 24px;
+      padding: 16px;
+      margin-top: 13px;
+      box-shadow: 0 8px 20px rgba(70,90,160,.08);
+      line-height: 1.5;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .actionbtn {
+      border: none;
+      border-radius: 18px;
+      padding: 15px;
+      font-weight: 1000;
+      color: white;
+      background: var(--roxo);
+      cursor: pointer;
+    }
+    .success { background: #35b987; }
+    .danger { background: #f15f7a; }
+    .editor-title {
+      text-align: center;
+      color: var(--roxo);
+      font-size: 38px;
+      margin: 0 0 10px;
+    }
+    .muted {
+      color: #66728f;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      animation: sparkle .8s ease forwards;
+      font-size: 28px;
+    }
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(.8); opacity: 1; }
+      100% { transform: translateY(-60px) scale(1.4); opacity: 0; }
+    }
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--roxo);
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 12px; }
+      .topbar { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
+      .panel { padding: 18px; border-radius: 26px; }
+      .cloud { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud c1">☁️</div>
+  <div class="cloud c2">☁️</div>
+  <div class="cloud c3">☁️</div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <button class="navbtn" onclick="abrirProfessora()">🔒🧸📋</button>
+      <button class="navbtn main" onclick="mostrar('formulario')">Página principal</button>
+      <button class="navbtn" onclick="abrirEditor()">🛠️🐾🦄⚙️</button>
+    </div>
+
+    <section id="formulario" class="panel">
+      <div class="hero">
+        <div class="badge">🌈 Evento especial 🌈</div>
+        <h1 id="tituloSite">🐾 Pets de graça no Adopt Me 🐾</h1>
+        <p class="subtitle" id="subtituloSite">Escolha até 3 pets. Mais que 3 pedidos por pessoa serão anulados automaticamente.</p>
+      </div>
+
+      <div class="alerta" id="avisoSite">⚠️ Nunca informe senha, e-mail ou código de verificação. Para participar, basta preencher o formulário com segurança.</div>
+
+      <form onsubmit="salvarPedido(event)">
+        <div class="grid">
+          <div>
+            <label id="labelCrianca">Nome da criança:</label>
+            <input type="text" id="crianca" required>
+          </div>
+          <div>
+            <label id="labelUsuario">Nome de usuário:</label>
+            <input type="text" id="usuario" required>
+          </div>
+        </div>
+
+        <label id="labelResponsavel">Contato do responsável:</label>
+        <input type="text" id="responsavel" required>
+
+        <label id="labelQuantidade">Quantos pets deseja escolher?</label>
+        <select id="quantidade" onchange="atualizarPets()" required>
+          <option value="1">1 pet</option>
+          <option value="2">2 pets</option>
+          <option value="3">3 pets</option>
+        </select>
+
+        <div id="pets"></div>
+        <button class="send" id="botaoEnviar" type="submit">Enviar pedido ✨</button>
+        <div class="status" id="statusEnvio"></div>
+      </form>
+    </section>
+
+    <section id="professora" class="panel hidden">
+      <h2 class="editor-title">🔒🧸📋</h2>
+      <p class="subtitle">Pedidos salvos neste navegador:</p>
+      <div id="listaPedidos"></div>
+      <div class="actions">
+        <button class="actionbtn success" onclick="baixarCSV()">Baixar CSV</button>
+        <button class="actionbtn danger" onclick="limparPedidos()">Apagar pedidos</button>
+      </div>
+      <p class="muted">Para receber de vários celulares, conecte ao Google Sheets usando o arquivo INSTRUCOES_GOOGLE_SHEETS.txt.</p>
+    </section>
+
+    <section id="editor" class="panel hidden">
+      <h2 class="editor-title">🛠️🐾🦄⚙️</h2>
+      <p class="subtitle">Edite os textos e conecte com sua planilha.</p>
+
+      <label>Título:</label>
+      <input id="editTitulo">
+
+      <label>Texto abaixo do título:</label>
+      <textarea id="editSubtitulo"></textarea>
+
+      <label>Aviso:</label>
+      <textarea id="editAviso"></textarea>
+
+      <div class="grid">
+        <div>
+          <label>Campo 1:</label>
+          <input id="editLabelCrianca">
+        </div>
+        <div>
+          <label>Campo 2:</label>
+          <input id="editLabelUsuario">
+        </div>
+      </div>
+
+      <label>Campo 3:</label>
+      <input id="editLabelResponsavel">
+
+      <label>Campo de quantidade:</label>
+      <input id="editLabelQuantidade">
+
+      <label>Botão de envio:</label>
+      <input id="editBotaoEnviar">
+
+      <label>Senha da área privada:</label>
+      <input id="editSenhaProfessora">
+
+      <label>Link do Google Apps Script:</label>
+      <input id="editScriptURL" placeholder="Cole aqui a URL do Apps Script para enviar à planilha">
+
+      <div class="actions">
+        <button class="actionbtn success" onclick="salvarTextos()">Salvar alterações</button>
+        <button class="actionbtn danger" onclick="restaurarPadrao()">Restaurar padrão</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const petsDisponiveis = [
+      "Unicórnio", "Dragão vermelho", "Coruja de neve", "Rena do Ártico", "Rena comum",
+      "Frost Dragon", "Papagaio", "Girafa", "Pinguim doce", "Pinguim dourado",
+      "Galinha", "Pintinho", "Sapo", "Peixe-boi", "Gato", "Lontra",
+      "Unicórnio do mal", "Raposa do Ártico", "Shadow Dragon", "Panda", "Peru",
+      "Unicórnio de Balão", "Porco", "Vaca", "Leão", "Bat de Morango",
+      "Bat de Chocolate", "Bat Fada", "Canguru", "Tartaruga", "Cachorro Azul",
+      "Gato Rosa", "Corvo", "Flamingo", "Rato Dourado"
+    ];
+
+    const petEmoji = {
+      "Unicórnio": "🦄", "Dragão vermelho": "🐉", "Coruja de neve": "🦉", "Rena do Ártico": "🦌",
+      "Rena comum": "🦌", "Frost Dragon": "🐲", "Papagaio": "🦜", "Girafa": "🦒",
+      "Pinguim doce": "🐧", "Pinguim dourado": "🐧", "Galinha": "🐔", "Pintinho": "🐥",
+      "Sapo": "🐸", "Peixe-boi": "🐋", "Gato": "🐱", "Lontra": "🦦",
+      "Unicórnio do mal": "🦄", "Raposa do Ártico": "🦊", "Shadow Dragon": "🐉",
+      "Panda": "🐼", "Peru": "🦃", "Unicórnio de Balão": "🎈", "Porco": "🐷",
+      "Vaca": "🐮", "Leão": "🦁", "Bat de Morango": "🍓", "Bat de Chocolate": "🍫",
+      "Bat Fada": "🧚", "Canguru": "🦘", "Tartaruga": "🐢", "Cachorro Azul": "🐶",
+      "Gato Rosa": "🐱", "Corvo": "🐦‍⬛", "Flamingo": "🦩", "Rato Dourado": "🐭"
+    };
+
+    const padrao = {
+      titulo: "🐾 Pets de graça no Adopt Me 🐾",
+      subtitulo: "Escolha até 3 pets. Mais que 3 pedidos por pessoa serão anulados automaticamente.",
+      aviso: "⚠️ Nunca informe senha, e-mail ou código de verificação. Para participar, basta preencher o formulário com segurança.",
+      labelCrianca: "Nome da criança:",
+      labelUsuario: "Nome de usuário:",
+      labelResponsavel: "Contato do responsável:",
+      labelQuantidade: "Quantos pets deseja escolher?",
+      botaoEnviar: "Enviar pedido ✨",
+      senhaProfessora: "professora123",
+      scriptURL: ""
+    };
+
+    function config() {
+      return JSON.parse(localStorage.getItem("configSitePetsPro") || JSON.stringify(padrao));
+    }
+    function salvarConfig(c) { localStorage.setItem("configSitePetsPro", JSON.stringify(c)); }
+
+    function aplicarTextos() {
+      const c = config();
+      tituloSite.innerText = c.titulo;
+      subtituloSite.innerText = c.subtitulo;
+      avisoSite.innerText = c.aviso;
+      labelCrianca.innerText = c.labelCrianca;
+      labelUsuario.innerText = c.labelUsuario;
+      labelResponsavel.innerText = c.labelResponsavel;
+      labelQuantidade.innerText = c.labelQuantidade;
+      botaoEnviar.innerText = c.botaoEnviar;
+    }
+
+    function preencherEditor() {
+      const c = config();
+      editTitulo.value = c.titulo;
+      editSubtitulo.value = c.subtitulo;
+      editAviso.value = c.aviso;
+      editLabelCrianca.value = c.labelCrianca;
+      editLabelUsuario.value = c.labelUsuario;
+      editLabelResponsavel.value = c.labelResponsavel;
+      editLabelQuantidade.value = c.labelQuantidade;
+      editBotaoEnviar.value = c.botaoEnviar;
+      editSenhaProfessora.value = c.senhaProfessora;
+      editScriptURL.value = c.scriptURL || "";
+    }
+
+    function salvarTextos() {
+      const c = {
+        titulo: editTitulo.value,
+        subtitulo: editSubtitulo.value,
+        aviso: editAviso.value,
+        labelCrianca: editLabelCrianca.value,
+        labelUsuario: editLabelUsuario.value,
+        labelResponsavel: editLabelResponsavel.value,
+        labelQuantidade: editLabelQuantidade.value,
+        botaoEnviar: editBotaoEnviar.value,
+        senhaProfessora: editSenhaProfessora.value || "professora123",
+        scriptURL: editScriptURL.value.trim()
+      };
+      salvarConfig(c);
+      aplicarTextos();
+      alert("Alterações salvas!");
+      mostrar("formulario");
+    }
+
+    function restaurarPadrao() {
+      if (confirm("Restaurar padrão?")) {
+        salvarConfig(padrao);
+        aplicarTextos();
+        preencherEditor();
+      }
+    }
+
+    function mostrar(id) {
+      ["formulario", "professora", "editor"].forEach(sec => document.getElementById(sec).classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      if (id === "professora") carregarPedidos();
+      if (id === "editor") preencherEditor();
+    }
+
+    function pedirSenha() {
+      const senha = prompt("Digite a senha:");
+      return senha === config().senhaProfessora;
+    }
+    function abrirProfessora() { pedirSenha() ? mostrar("professora") : alert("Senha incorreta."); }
+    function abrirEditor() { pedirSenha() ? mostrar("editor") : alert("Senha incorreta."); }
+
+    function atualizarPets() {
+      const quantidade = Number(quantidadeSelect().value);
+      const div = document.getElementById("pets");
+      div.innerHTML = "";
+      const options = petsDisponiveis.map(p => `<option value="${p}">${petEmoji[p] || "🐾"} ${p}</option>`).join("");
+
+      for (let i = 1; i <= quantidade; i++) {
+        div.innerHTML += `
+          <div class="petbox">
+            <h3 class="pet-title">🐾 Pet ${i}</h3>
+            <label>Pet que deseja:</label>
+            <select id="pet${i}" onchange="mostrarPreview(${i})" required>
+              <option value="">Escolha um pet</option>${options}
+            </select>
+            <label>Tipo:</label>
+            <select id="tipo${i}" onchange="mostrarPreview(${i})" required>
+              <option value="Normal">Normal</option>
+              <option value="Neon">Neon</option>
+              <option value="Mega Neon">Mega Neon</option>
+            </select>
+            <label>Categoria:</label>
+            <select id="categoria${i}" onchange="mostrarPreview(${i})" required>
+              <option value="Normal">Normal</option>
+              <option value="Voável">Voável</option>
+              <option value="Montável">Montável</option>
+              <option value="Voável e Montável">Voável e Montável</option>
+            </select>
+            <div class="preview" id="preview${i}">✨ Escolha um pet para ver aqui ✨</div>
+          </div>`;
+      }
+    }
+
+    function quantidadeSelect(){ return document.getElementById("quantidade"); }
+
+    function mostrarPreview(i) {
+      const pet = document.getElementById(`pet${i}`).value;
+      const tipo = document.getElementById(`tipo${i}`).value;
+      const categoria = document.getElementById(`categoria${i}`).value;
+      const preview = document.getElementById(`preview${i}`);
+      if (!pet) preview.innerText = "✨ Escolha um pet para ver aqui ✨";
+      else preview.innerText = `${petEmoji[pet] || "🐾"} ${pet} • ${tipo} • ${categoria}`;
+      criarBrilho();
+    }
+
+    function criarBrilho() {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.innerText = ["✨","🌟","💫","🦄"][Math.floor(Math.random()*4)];
+      s.style.left = (Math.random()*80 + 10) + "vw";
+      s.style.top = (Math.random()*45 + 20) + "vh";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 900);
+    }
+
+    async function salvarPedido(event) {
+      event.preventDefault();
+      statusEnvio.innerText = "";
+
+      const quantidade = Number(quantidadeSelect().value);
+      const pedido = {
+        data: new Date().toLocaleString("pt-BR"),
+        crianca: crianca.value,
+        usuario: usuario.value,
+        responsavel: responsavel.value,
+        pets: []
+      };
+
+      for (let i = 1; i <= quantidade; i++) {
+        pedido.pets.push({
+          pet: document.getElementById(`pet${i}`).value,
+          tipo: document.getElementById(`tipo${i}`).value,
+          categoria: document.getElementById(`categoria${i}`).value
+        });
+      }
+
+      const pedidos = JSON.parse(localStorage.getItem("pedidosSitePetsPro") || "[]");
+      const jaTem = pedidos.filter(p => p.usuario.toLowerCase() === pedido.usuario.toLowerCase());
+      if (jaTem.length >= 1) {
+        alert("Já existe um pedido para esse usuário. Mais pedidos serão anulados.");
+        return;
+      }
+
+      pedidos.push(pedido);
+      localStorage.setItem("pedidosSitePetsPro", JSON.stringify(pedidos));
+
+      const url = config().scriptURL;
+      if (url) {
+        try {
+          botaoEnviar.disabled = true;
+          statusEnvio.innerText = "Enviando para a planilha...";
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pedido)
+          });
+          statusEnvio.innerText = "Pedido enviado e salvo na planilha! ✨";
+        } catch (e) {
+          statusEnvio.innerText = "Pedido salvo neste aparelho, mas não consegui enviar para a planilha.";
+        } finally {
+          botaoEnviar.disabled = false;
+        }
+      } else {
+        statusEnvio.innerText = "Pedido enviado! ✨";
+      }
+
+      criarBrilho(); criarBrilho(); criarBrilho();
+      event.target.reset();
+      atualizarPets();
+    }
+
+    function carregarPedidos() {
+      const pedidos = JSON.parse(localStorage.getItem("pedidosSitePetsPro") || "[]");
+      if (pedidos.length === 0) {
+        listaPedidos.innerHTML = "<p class='subtitle'>Nenhum pedido recebido ainda.</p>";
+        return;
+      }
+      listaPedidos.innerHTML = pedidos.map((p, index) => `
+        <div class="request">
+          <b>Pedido ${index + 1}</b><br>
+          <b>Data:</b> ${p.data}<br>
+          <b>Criança:</b> ${p.crianca}<br>
+          <b>Usuário:</b> ${p.usuario}<br>
+          <b>Responsável:</b> ${p.responsavel}<br>
+          <b>Pets:</b><br>
+          ${p.pets.map((pet, i) => `${i + 1}. ${petEmoji[pet.pet] || "🐾"} ${pet.pet} — ${pet.tipo} — ${pet.categoria}`).join("<br>")}
+        </div>`).join("");
+    }
+
+    function baixarCSV() {
+      const pedidos = JSON.parse(localStorage.getItem("pedidosSitePetsPro") || "[]");
+      let csv = "Data,Criança,Usuário,Responsável,Pet,Tipo,Categoria\n";
+      pedidos.forEach(p => p.pets.forEach(pet => {
+        csv += `"${p.data}","${p.crianca}","${p.usuario}","${p.responsavel}","${pet.pet}","${pet.tipo}","${pet.categoria}"\n`;
+      }));
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "respostas_pets.csv";
+      link.click();
+    }
+
+    function limparPedidos() {
+      if (confirm("Tem certeza que deseja apagar todos os pedidos?")) {
+        localStorage.removeItem("pedidosSitePetsPro");
+        carregarPedidos();
+      }
+    }
+
+    aplicarTextos();
+    atualizarPets();
+  </script>
+</body>
+</html>
